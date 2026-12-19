@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Results | InterviewPrep</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+    <link rel="stylesheet" href="css/result.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-dark result-navbar">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                InterviewPrep
+            </a>
+            <span class="navbar-text">Interview Results</span>
+        </div>
+    </nav>
+
+    <main class="container result-container">
+        <section class="result-header text-center">
+            <div class="result-icon">🏆</div>
+            <h1>Interview Completed!</h1>
+            <p class="text-muted">
+                Here is your interview performance summary.
+            </p>
+        </section>
+
+        <section id="loadingArea" class="status-panel text-center">
+            <div class="spinner-border text-primary" role="status"></div>
+            <p class="mt-3 mb-0">Calculating your final score...</p>
+        </section>
+
+        <section id="errorArea" class="alert alert-danger d-none" role="alert">
+            <h5>Unable to load your result</h5>
+            <p id="errorMessage" class="mb-0"></p>
+            <button class="btn btn-outline-danger mt-3" onclick="loadResult()">
+                Try Again
+            </button>
+        </section>
+
+        <section id="resultContent" class="d-none">
+
+            <div class="score-card text-center">
+                <p class="score-label">YOUR FINAL SCORE</p>
+                <div class="score-circle">
+                    <span id="percentageValue">0%</span>
+                </div>
+                <h2 id="performanceTitle">Result</h2>
+                <p id="performanceMessage" class="mb-0"></p>
+            </div>
+
+            <div class="row g-3 mt-3">
+                <div class="col-6 col-lg-3">
+                    <div class="stat-card">
+                        <span class="stat-icon">📋</span>
+                        <h3 id="totalQuestions">0</h3>
+                        <p>Total Questions</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="stat-card">
+                        <span class="stat-icon">✍️</span>
+                        <h3 id="attemptedQuestions">0</h3>
+                        <p>Attempted</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="stat-card">
+                        <span class="stat-icon">✅</span>
+                        <h3 id="correctAnswers">0</h3>
+                        <p>Correct Answers</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="stat-card">
+                        <span class="stat-icon">🎯</span>
+                        <h3 id="accuracyValue">0%</h3>
+                        <p>Accuracy</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="marks-card mt-4">
+                <h4>Marks Summary</h4>
+
+                <div class="d-flex justify-content-between marks-row">
+                    <span>Marks Obtained</span>
+                    <strong id="obtainedMarks">0</strong>
+                </div>
+
+                <div class="d-flex justify-content-between marks-row">
+                    <span>Maximum Marks</span>
+                    <strong id="maximumMarks">0</strong>
+                </div>
+
+                <div class="progress mt-3" role="progressbar"
+                     aria-label="Final score percentage"
+                     aria-valuemin="0" aria-valuemax="100">
+                    <div id="scoreProgress" class="progress-bar"
+                         style="width: 0%"></div>
+                </div>
+
+                <p class="text-muted small mt-2 mb-0">
+                    Your percentage is calculated using marks obtained
+                    divided by maximum marks.
+                </p>
+            </div>
+
+            <div class="result-actions text-center mt-4">
+                <a href="dashboard.html" class="btn btn-primary">
+                    Back to Home
+                </a>
+
+                <button type="button" class="btn btn-outline-light"
+                        onclick="window.print()">
+                    Print Result
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/result.js"></script>
+</body>
+</html>

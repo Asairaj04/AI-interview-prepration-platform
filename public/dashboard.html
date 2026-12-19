@@ -1,0 +1,538 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | InterviewPrep</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <div class="app-layout">
+
+        <!-- =================================
+             LEFT SIDEBAR
+        ================================== -->
+
+        <aside class="app-sidebar" id="appSidebar">
+
+            <a href="/dashboard.html" class="sidebar-brand">
+                <span class="brand-icon">IP</span>
+                <span>Interview<span class="brand-highlight">Prep</span></span>
+            </a>
+
+            <div class="sidebar-profile">
+
+                <div class="profile-avatar">S</div>
+
+                <div>
+                    <h6 id="navUserName">Student</h6>
+                    <small>Student Account</small>
+                </div>
+
+            </div>
+
+            <div class="sidebar-heading">
+                MAIN MENU
+            </div>
+
+            <nav class="sidebar-navigation">
+
+                <a href="/dashboard.html"
+                   class="sidebar-link active">
+
+                    <span class="sidebar-icon">▦</span>
+                    <span>Dashboard</span>
+
+                </a>
+
+                <a href="/interview-setup.html"
+                   class="sidebar-link">
+
+                    <span class="sidebar-icon">＋</span>
+                    <span>Create Interview</span>
+
+                </a>
+
+                <a href="/resume-interview.html"
+                class="sidebar-link">
+
+                    <span class="sidebar-icon">▤</span>
+                    <span>Resume Interview</span>
+
+                </a>
+
+                <a href="/dashboard.html#interviewHistory"
+                   class="sidebar-link">
+
+                    <span class="sidebar-icon">◷</span>
+                    <span>Interview History</span>
+
+                </a>
+
+                <a href="/dashboard.html#performanceSection"
+                   class="sidebar-link">
+
+                    <span class="sidebar-icon">▥</span>
+                    <span>Performance Overview</span>
+
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-help">
+                    <span class="sidebar-help-icon">?</span>
+
+                    <div>
+                        <strong>InterviewPrep</strong>
+                        <small>AI Interview Platform</small>
+                    </div>
+                </div>
+
+                <button
+                    type="button"
+                    id="logoutButton"
+                    class="sidebar-logout">
+
+                    <span class="sidebar-icon">↪</span>
+                    Logout
+
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MOBILE SIDEBAR OVERLAY -->
+
+        <div
+            id="sidebarOverlay"
+            class="sidebar-overlay">
+        </div>
+
+
+        <!-- =================================
+             MAIN CONTENT
+        ================================== -->
+
+        <div class="main-content">
+
+            <!-- TOP HEADER -->
+
+            <header class="dashboard-topbar">
+
+                <button
+                    type="button"
+                    id="sidebarToggle"
+                    class="sidebar-toggle"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+
+                    ☰
+
+                </button>
+
+                <div class="topbar-title">
+                    <span>Student Workspace</span>
+                </div>
+
+                <button
+                    type="button"
+                    id="refreshButton"
+                    class="btn btn-brand">
+
+                    Refresh Dashboard
+
+                </button>
+
+            </header>
+
+
+            <main class="container dashboard-container">
+
+                <!-- WELCOME SECTION -->
+
+                <section class="dashboard-welcome">
+
+                    <div>
+
+                        <p class="dashboard-subtitle">
+                            STUDENT DASHBOARD
+                        </p>
+
+                        <h1>
+                            Welcome back,
+                            <span id="userName">Student</span>!
+                        </h1>
+
+                        <p id="userEmail" class="text-muted">
+                            Loading your profile...
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- DASHBOARD MESSAGE -->
+
+                <div
+                    id="dashboardMessage"
+                    class="alert d-none"
+                    role="alert"
+                    aria-live="polite">
+                </div>
+
+
+                <!-- PERFORMANCE STATISTICS -->
+
+                <section class="mb-5"
+                         id="performanceSection">
+
+                    <h2 class="dashboard-section-title">
+                        Your Performance Overview
+                    </h2>
+
+                    <div class="row g-4">
+
+                        <div class="col-12 col-sm-6 col-lg-3">
+
+                            <div class="dashboard-stat-card">
+
+                                <p>Total Interviews</p>
+                                <h2 id="totalInterviews">0</h2>
+
+                                <small>All interview sessions</small>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-12 col-sm-6 col-lg-3">
+
+                            <div class="dashboard-stat-card">
+
+                                <p>Completed Interviews</p>
+                                <h2 id="completedInterviews">0</h2>
+
+                                <small>Successfully completed</small>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-12 col-sm-6 col-lg-3">
+
+                            <div class="dashboard-stat-card">
+
+                                <p>Active Interviews</p>
+                                <h2 id="activeInterviews">0</h2>
+
+                                <small>Sessions in progress or ready</small>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-12 col-sm-6 col-lg-3">
+
+                            <div class="dashboard-stat-card">
+
+                                <p>Questions Answered</p>
+                                <h2 id="answeredQuestions">0</h2>
+
+                                <small>Total submitted answers</small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- INTERVIEW HISTORY -->
+
+                <section
+                    class="dashboard-history-section"
+                    id="interviewHistory">
+
+                    <div class="d-flex justify-content-between
+                                align-items-center mb-3">
+
+                        <div>
+
+                            <h2 class="dashboard-section-title mb-1">
+                                Recent Interviews
+                            </h2>
+
+                            <p class="text-muted small mb-0">
+                                Review your previous interview sessions.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="dashboard-table-wrapper">
+
+                        <table class="table align-middle">
+
+                           
+                                <thead>
+                                    <tr>
+                                        <th>Job Role</th>
+                                        <th>Round</th>
+                                        <th>Difficulty</th>
+                                        <th>Questions</th>
+                                        <th>Score</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                        <th>View Questions</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="historyBody">
+
+                                    <tr>
+                                        <td colspan="9" class="text-center py-4">
+                                            Loading interview history...
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+
+                <!-- RESUME-BASED INTERVIEW -->
+
+<section class="mt-4 mb-5" id="resumeInterviewSection">
+
+    <div class="card border-0 shadow-sm"
+         style="border-radius: 18px; overflow: hidden;">
+
+        <div class="card-body p-4 p-lg-5">
+
+            <div class="row align-items-center g-4">
+
+                <div class="col-lg-8">
+
+                    <span class="badge rounded-pill mb-3"
+                          style="background: #eee9ff; color: #6846c6;">
+                        AI-POWERED FEATURE
+                    </span>
+
+                    <h2 class="h3 fw-bold mb-2">
+                        Prepare for Interviews Using Your Resume
+                    </h2>
+
+                    <p class="text-muted mb-3">
+                        Upload your resume and let AI analyse your
+                        skills, projects, education and experience.
+                        Generate personalised interview questions
+                        based on your actual resume.
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-3 small text-muted mb-4">
+
+                        <span>✓ Resume Analysis</span>
+                        <span>✓ Skill-Based Questions</span>
+                        <span>✓ Project-Based Questions</span>
+                        <span>✓ AI Feedback</span>
+
+                    </div>
+
+                    <a href="/resume-interview.html"
+                       class="btn btn-brand">
+
+                        Start Resume-Based Interview
+
+                    </a>
+
+                </div>
+
+                <div class="col-lg-4 text-lg-end">
+
+                    <div class="d-inline-flex align-items-center
+                                justify-content-center rounded-4"
+                         style="width: 132px;
+                                height: 132px;
+                                background: #f2efff;
+                                color: #7555d9;
+                                font-size: 3.5rem;">
+
+                        ▤
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- END RESUME-BASED INTERVIEW -->
+
+                <!-- CREATE NEW INTERVIEW -->
+
+                <section class="dashboard-next-step mt-4">
+
+                    <div>
+
+                        <h3>Ready for another interview?</h3>
+
+                        <p>
+                            Create a new AI-powered mock interview
+                            based on your preferred job role
+                            and technologies.
+                        </p>
+
+                    </div>
+
+                    <a
+                        href="/interview-setup.html"
+                        class="btn btn-brand">
+
+                        ＋ Create New Interview
+
+                    </a>
+
+                </section>
+
+            </main>
+
+
+
+<!-- =================================
+     VIEW INTERVIEW QUESTIONS MODAL
+================================== -->
+
+<div
+class="modal fade"
+id="questionsModal"
+tabindex="-1"
+aria-labelledby="questionsModalTitle"
+aria-hidden="true">
+
+<div class="modal-dialog modal-lg modal-dialog-scrollable">
+
+    <div class="modal-content">
+
+        <!-- Modal Header -->
+
+        <div class="modal-header">
+
+            <div>
+                <h5
+                    class="modal-title"
+                    id="questionsModalTitle">
+                    Interview Questions
+                </h5>
+
+                <small
+                    id="questionsModalSubtitle"
+                    class="text-muted">
+                    Loading interview details...
+                </small>
+            </div>
+
+            <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Close">
+            </button>
+
+        </div>
+
+        <!-- Modal Body -->
+
+        <div
+            class="modal-body"
+            id="questionsModalBody">
+
+            <div class="text-center py-5">
+
+                <div
+                    class="spinner-border text-primary"
+                    role="status">
+                </div>
+
+                <p class="mt-3">
+                    Loading questions...
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Modal Footer -->
+
+        <div class="modal-footer">
+
+            <span
+                id="modalQuestionCount"
+                class="text-muted me-auto">
+            </span>
+
+            <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+
+
+            <footer class="auth-footer">
+                Interview Preparation Platform | MSc IT Project
+            </footer>
+
+        </div>
+
+    </div>
+
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <script src="/js/dashboard.js" defer></script>
+
+</body>
+</html>

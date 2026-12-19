@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Interview Preparation Platform</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            Interview<span>Prep</span>
+        </div>
+
+        <div class="d-flex gap-2 align-items-center">
+
+            <a href="/login.html" class="btn btn-outline-primary">
+                Login
+            </a>
+        
+            <a href="/register.html" class="btn btn-primary">
+                Create Account
+            </a>
+        
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+
+            <div class="tag">
+                AI-POWERED LEARNING PLATFORM
+            </div>
+
+            <h1>
+                Prepare Smarter.<br>
+                <span>Practice Confidently.</span>
+            </h1>
+
+            <p>
+                Your centralized platform for aptitude,
+                technical and HR interview preparation.
+            </p>
+
+            <button id="checkButton">
+                Check System Status
+            </button>
+
+        </section>
+
+        <section class="status-section">
+
+            <h2>System Status</h2>
+
+            <div class="status-grid">
+
+                <div class="status-card">
+                    <h3>Frontend</h3>
+
+                    <p class="status success">
+                        Running
+                    </p>
+
+                    <small>HTML, CSS and JavaScript</small>
+                </div>
+
+                <div class="status-card">
+                    <h3>Backend</h3>
+
+                    <p id="backendStatus" class="status pending">
+                        Checking...
+                    </p>
+
+                    <small>Node.js and Express.js</small>
+                </div>
+
+                <div class="status-card">
+                    <h3>Database</h3>
+
+                    <p id="databaseStatus" class="status pending">
+                        Checking...
+                    </p>
+
+                    <small>MySQL</small>
+                </div>
+
+            </div>
+
+            <p id="message" class="message" aria-live="polite">
+                Checking application connections...
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>
+            Interview Preparation Platform |
+            MSc IT Project
+        </p>
+    </footer>
+
+    <script src="/js/app.js"></script>
+
+</body>
+</html>

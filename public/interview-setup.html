@@ -1,0 +1,982 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Interview Setup | InterviewPrep</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="setup-page">
+
+    <div class="app-layout">
+
+        <!-- =================================
+             LEFT SIDEBAR
+        ================================== -->
+
+        <aside class="app-sidebar" id="appSidebar">
+
+            <a href="/dashboard.html" class="sidebar-brand">
+                <span class="brand-icon">IP</span>
+                <span>Interview<span class="brand-highlight">Prep</span></span>
+            </a>
+
+            <!-- Student Profile -->
+            <div class="sidebar-profile">
+
+                <div class="profile-avatar">S</div>
+
+                <div>
+                    <h6 id="setupNavUserName">Student</h6>
+                    <small>Student Account</small>
+                </div>
+
+            </div>
+
+            <div class="sidebar-heading">
+                MAIN MENU
+            </div>
+
+            <!-- Navigation -->
+            <nav class="sidebar-navigation">
+
+                <a href="/dashboard.html"
+                   class="sidebar-link">
+
+                    <span class="sidebar-icon">▦</span>
+                    <span>Dashboard</span>
+
+                </a>
+
+                <a href="/interview-setup.html"
+                   class="sidebar-link active">
+
+                    <span class="sidebar-icon">＋</span>
+                    <span>Create Interview</span>
+
+                </a>
+
+                <a href="/dashboard.html#interviewHistory"
+                   class="sidebar-link">
+
+                    <span class="sidebar-icon">◷</span>
+                    <span>Interview History</span>
+
+                </a>
+
+                <a href="/dashboard.html#performanceSection"
+                   class="sidebar-link">
+
+                    <span class="sidebar-icon">▥</span>
+                    <span>Performance Overview</span>
+
+                </a>
+
+            </nav>
+
+            <!-- Sidebar Bottom -->
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-help">
+
+                    <span class="sidebar-help-icon">?</span>
+
+                    <div>
+                        <strong>InterviewPrep</strong>
+                        <small>AI Interview Platform</small>
+                    </div>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="setupLogoutButton"
+                    class="sidebar-logout">
+
+                    <span class="sidebar-icon">↪</span>
+                    Logout
+
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MOBILE SIDEBAR OVERLAY -->
+
+        <div
+            id="sidebarOverlay"
+            class="sidebar-overlay">
+        </div>
+
+
+        <!-- =================================
+             MAIN CONTENT
+        ================================== -->
+
+        <div class="main-content">
+
+            <!-- TOP HEADER -->
+
+            <header class="dashboard-topbar">
+
+                <button
+                    type="button"
+                    id="sidebarToggle"
+                    class="sidebar-toggle"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+
+                    ☰
+
+                </button>
+
+                <div class="topbar-title">
+                    Create Your AI Interview
+                </div>
+
+                <a
+                    href="/dashboard.html"
+                    class="btn btn-outline-secondary btn-sm">
+
+                    Back to Dashboard
+
+                </a>
+
+            </header>
+
+
+            <!-- =================================
+                 INTERVIEW SETUP CONTENT
+            ================================== -->
+
+            <main class="container setup-container">
+
+                <!-- Heading -->
+
+                <section class="setup-heading">
+
+                    <p class="setup-eyebrow">
+                        AI-POWERED MOCK INTERVIEW
+                    </p>
+
+                    <h1>Configure Your Interview</h1>
+
+                    <p>
+                        Select your career domain, job role and technologies.
+                        You can also add your own technologies and practice questions.
+                    </p>
+
+                </section>
+
+
+                <!-- Setup Message -->
+
+                <div
+                    id="setupMessage"
+                    class="alert d-none"
+                    role="alert"
+                    aria-live="polite">
+                </div>
+
+
+                <!-- =================================
+                     INTERVIEW SETUP FORM
+                ================================== -->
+
+                <form id="interviewSetupForm" novalidate>
+
+                    <div class="row g-4">
+
+                        <!-- LEFT FORM COLUMN -->
+
+                        <div class="col-12 col-lg-8">
+
+
+                            <!-- 01. CAREER DOMAIN -->
+
+                            <section class="setup-card mb-4">
+
+                                <div class="setup-step-heading">
+
+                                    <span class="setup-step-number">01</span>
+
+                                    <div>
+                                        <h2>Choose Your Career Domain</h2>
+
+                                        <p>
+                                            Select the area you want to prepare for.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                                <label for="jobDomain" class="form-label">
+                                    Job Domain
+                                </label>
+
+                                <select
+                                    id="jobDomain"
+                                    class="form-select"
+                                    required>
+
+                                    <option value="">Select a domain</option>
+
+                                    <option value="web">
+                                        Web Development
+                                    </option>
+
+                                    <option value="mobile">
+                                        Mobile App Development
+                                    </option>
+
+                                    <option value="devops">
+                                        DevOps and Cloud Computing
+                                    </option>
+
+                                    <option value="data">
+                                        Data Science and Analytics
+                                    </option>
+
+                                    <option value="ai">
+                                        Artificial Intelligence and Machine Learning
+                                    </option>
+
+                                    <option value="cybersecurity">
+                                        Cybersecurity
+                                    </option>
+
+                                    <option value="testing">
+                                        Software Testing and QA
+                                    </option>
+
+                                    <option value="database">
+                                        Database Administration
+                                    </option>
+
+                                    <option value="networking">
+                                        Networking and System Administration
+                                    </option>
+
+                                    <option value="software">
+                                        Software and Application Development
+                                    </option>
+
+                                    <option value="uiux">
+                                        UI/UX and Product Design
+                                    </option>
+
+                                    <option value="erp">
+                                        ERP and Enterprise Applications
+                                    </option>
+
+                                </select>
+
+                            </section>
+
+
+                            <!-- 02. JOB ROLE -->
+
+                            <section class="setup-card mb-4">
+
+                                <div class="setup-step-heading">
+
+                                    <span class="setup-step-number">02</span>
+
+                                    <div>
+                                        <h2>Select Your Job Role</h2>
+
+                                        <p>
+                                            Available roles will change based on your domain.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                                <label for="jobRole" class="form-label">
+                                    Job Role
+                                </label>
+
+                                <select
+                                    id="jobRole"
+                                    class="form-select"
+                                    required
+                                    disabled>
+
+                                    <option value="">
+                                        First select a job domain
+                                    </option>
+
+                                </select>
+
+                                <div class="form-check mt-3">
+
+                                    <input
+                                        class="form-check-input"
+                                        type="checkbox"
+                                        id="useCustomRole">
+
+                                    <label
+                                        class="form-check-label"
+                                        for="useCustomRole">
+
+                                        My job role is not listed
+
+                                    </label>
+
+                                </div>
+
+                                <div
+                                    id="customRoleContainer"
+                                    class="mt-3 d-none">
+
+                                    <label
+                                        for="customRole"
+                                        class="form-label">
+
+                                        Enter Your Job Role
+
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="customRole"
+                                        class="form-control"
+                                        maxlength="150"
+                                        placeholder="Example: Salesforce Developer">
+
+                                </div>
+
+                            </section>
+
+
+                            <!-- 03. TECHNOLOGIES -->
+
+                            <section class="setup-card mb-4">
+
+                                <div class="setup-step-heading">
+
+                                    <span class="setup-step-number">03</span>
+
+                                    <div>
+                                        <h2>Select Technologies</h2>
+
+                                        <p>
+                                            Technology suggestions are based on your selected domain.
+                                            Select all that apply.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                                <div id="technologyGroups">
+
+                                    <p class="text-muted small">
+                                        Select a job domain to view its technologies.
+                                    </p>
+
+                                </div>
+
+                                <div class="technology-count-row">
+
+                                    <span id="technologyCount">
+                                        0 technologies selected
+                                    </span>
+
+                                </div>
+
+                                <hr>
+
+                                <h3 class="setup-subheading">
+                                    Add Your Own Technology
+                                </h3>
+
+                                <p class="setup-help">
+                                    Can't find a technology? Add it manually.
+                                </p>
+
+                                <div class="input-group">
+
+                                    <input
+                                        type="text"
+                                        id="customTechnology"
+                                        class="form-control"
+                                        maxlength="60"
+                                        placeholder="Example: Apache Kafka">
+
+                                    <button
+                                        type="button"
+                                        id="addTechnologyButton"
+                                        class="btn btn-outline-primary">
+
+                                        Add Technology
+
+                                    </button>
+
+                                </div>
+
+                                <div
+                                    id="customTechnologyList"
+                                    class="custom-chip-list mt-3">
+                                </div>
+
+                            </section>
+
+
+                            <!-- 04. INTERVIEW PREFERENCES -->
+
+                            <section class="setup-card mb-4">
+
+                                <div class="setup-step-heading">
+
+                                    <span class="setup-step-number">04</span>
+
+                                    <div>
+                                        <h2>Interview Preferences</h2>
+
+                                        <p>
+                                            Choose the type and difficulty of your interview.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                                <div class="row g-3">
+
+                                    <div class="col-12 col-md-6">
+
+                                        <label
+                                            for="interviewRound"
+                                            class="form-label">
+
+                                            Interview Round
+
+                                        </label>
+
+                                        <select
+                                            id="interviewRound"
+                                            class="form-select"
+                                            required>
+
+                                            <option value="">
+                                                Select round
+                                            </option>
+
+                                            <option value="technical">
+                                                Technical
+                                            </option>
+
+                                            <option value="hr">
+                                                HR
+                                            </option>
+
+                                            <option value="coding">
+                                                Coding
+                                            </option>
+
+                                            <option value="mixed">
+                                                Mixed
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+
+                                    <div class="col-12 col-md-6">
+
+                                        <label
+                                            for="difficulty"
+                                            class="form-label">
+
+                                            Difficulty
+
+                                        </label>
+
+                                        <select
+                                            id="difficulty"
+                                            class="form-select"
+                                            required>
+
+                                            <option value="easy">
+                                                Easy
+                                            </option>
+
+                                            <option value="medium" selected>
+                                                Medium
+                                            </option>
+
+                                            <option value="hard">
+                                                Hard
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+
+                                    <div class="col-12">
+
+                                        <label
+                                            for="totalQuestions"
+                                            class="form-label">
+
+                                            Number of AI Questions
+
+                                        </label>
+
+                                        <select
+                                            id="totalQuestions"
+                                            class="form-select"
+                                            required>
+
+                                            <option value="5">
+                                                5 Questions
+                                            </option>
+
+                                            <option value="10" selected>
+                                                10 Questions
+                                            </option>
+
+                                            <option value="15">
+                                                15 Questions
+                                            </option>
+
+                                            <option value="20">
+                                                20 Questions
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+                                </div>
+
+                            </section>
+
+
+                            <!-- 05. CUSTOM QUESTIONS -->
+
+                            <section class="setup-card mb-4">
+
+                                <div class="setup-step-heading">
+
+                                    <span class="setup-step-number">05</span>
+
+                                    <div>
+                                        <h2>Add Your Own Interview Questions</h2>
+
+                                        <p>
+                                            Add questions you specifically want to practise.
+                                            This section is optional.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                                <label
+                                    for="customQuestionInput"
+                                    class="form-label">
+
+                                    Your Custom Question
+
+                                </label>
+
+                                <textarea
+                                    id="customQuestionInput"
+                                    class="form-control"
+                                    rows="3"
+                                    maxlength="1000"
+                                    placeholder="Example: Explain the difference between REST API and GraphQL.">
+                                </textarea>
+
+                                <div class="d-flex justify-content-between
+                                            align-items-center mt-2">
+
+                                    <small class="setup-help mb-0">
+                                        Add up to 10 custom questions.
+                                    </small>
+
+                                    <button
+                                        type="button"
+                                        id="addQuestionButton"
+                                        class="btn btn-outline-primary btn-sm">
+
+                                        + Add Question
+
+                                    </button>
+
+                                </div>
+
+                                <div
+                                    id="customQuestionList"
+                                    class="custom-question-list mt-3">
+
+                                    <p class="text-muted small mb-0">
+                                        No custom questions added.
+                                    </p>
+
+                                </div>
+
+                                <small
+                                    id="customQuestionCount"
+                                    class="setup-help mt-2">
+
+                                    0 of 10 custom questions added
+
+                                </small>
+
+                            </section>
+
+
+                            <!-- CREATE INTERVIEW BUTTON -->
+
+                            <button
+                                type="submit"
+                                id="createInterviewButton"
+                                class="btn btn-brand w-100 py-3">
+
+                                Create Interview Session
+
+                            </button>
+
+
+                        </div>
+
+
+                        <!-- RIGHT SUMMARY COLUMN -->
+
+                        <div class="col-12 col-lg-4">
+
+                            <aside class="setup-summary-card">
+
+                                <h2>Interview Summary</h2>
+
+                                <div class="summary-item">
+
+                                    <span>Domain</span>
+
+                                    <strong id="summaryDomain">
+                                        Not selected
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="summary-item">
+
+                                    <span>Job Role</span>
+
+                                    <strong id="summaryRole">
+                                        Not selected
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="summary-item">
+
+                                    <span>Technologies</span>
+
+                                    <strong id="summaryTechnologies">
+                                        0 selected
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="summary-item">
+
+                                    <span>Interview Round</span>
+
+                                    <strong id="summaryRound">
+                                        Not selected
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="summary-item">
+
+                                    <span>Difficulty</span>
+
+                                    <strong id="summaryDifficulty">
+                                        Medium
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="summary-item">
+
+                                    <span>AI Questions</span>
+
+                                    <strong id="summaryQuestions">
+                                        10
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="summary-item">
+
+                                    <span>Custom Questions</span>
+
+                                    <strong id="summaryCustomQuestions">
+                                        0
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="summary-note">
+
+                                    Review your selections before creating your interview.
+
+                                </div>
+
+                            </aside>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+
+                <!-- =================================
+                     CREATED SESSION INFORMATION
+                ================================== -->
+
+                <section
+                    id="createdSession"
+                    class="created-session-card d-none mt-4">
+
+                    <h2>Interview Session Created!</h2>
+
+                    <p>
+                        Your interview configuration has been saved.
+                    </p>
+
+                    <p>
+                        Session ID:
+                        <strong id="createdSessionId"></strong>
+                    </p>
+
+                    <div
+                        id="generationStatus"
+                        class="alert alert-warning mt-3">
+
+                        Gemini is generating your interview questions.
+
+                    </div>
+
+                    <p class="small text-muted">
+                        You can check the question-generation status
+                        from your student dashboard.
+                    </p>
+
+                    <a
+                        href="/dashboard.html"
+                        class="btn btn-primary">
+
+                        View Dashboard Status
+
+                    </a>
+
+                </section>
+
+            </main>
+
+
+            <!-- FOOTER -->
+
+            <footer class="auth-footer">
+                Interview Preparation Platform | MSc IT Project
+            </footer>
+
+        </div>
+
+    </div>
+
+
+    <!-- BOOTSTRAP -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+
+    <!-- EXISTING INTERVIEW SETUP JAVASCRIPT -->
+
+    <script src="/js/interview-setup.js"></script>
+
+
+    <!-- SIDEBAR MOBILE NAVIGATION -->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const sidebar =
+                document.getElementById("appSidebar");
+
+            const toggle =
+                document.getElementById("sidebarToggle");
+
+            const overlay =
+                document.getElementById("sidebarOverlay");
+
+            const setupUserName =
+                document.getElementById("setupNavUserName");
+
+
+            // ---------------------------------
+            // LOAD STUDENT NAME
+            // ---------------------------------
+
+            try {
+
+                const user = JSON.parse(
+                    sessionStorage.getItem("authUser") ||
+                    localStorage.getItem("authUser") ||
+                    "null"
+                );
+
+                if (user && setupUserName) {
+
+                    setupUserName.textContent =
+                        user.fullName || "Student";
+                }
+
+            } catch (error) {
+
+                console.warn(
+                    "Unable to read student profile:",
+                    error
+                );
+
+            }
+
+
+            // ---------------------------------
+            // OPEN SIDEBAR
+            // ---------------------------------
+
+            function openSidebar() {
+
+                sidebar.classList.add("sidebar-open");
+
+                overlay.classList.add("overlay-active");
+
+                document.body.style.overflow = "hidden";
+
+                toggle.setAttribute(
+                    "aria-expanded",
+                    "true"
+                );
+
+            }
+
+
+            // ---------------------------------
+            // CLOSE SIDEBAR
+            // ---------------------------------
+
+            function closeSidebar() {
+
+                sidebar.classList.remove("sidebar-open");
+
+                overlay.classList.remove("overlay-active");
+
+                document.body.style.overflow = "";
+
+                toggle.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+            }
+
+
+            // ---------------------------------
+            // TOGGLE BUTTON
+            // ---------------------------------
+
+            toggle.addEventListener("click", () => {
+
+                const isOpen =
+                    sidebar.classList.contains("sidebar-open");
+
+                if (isOpen) {
+                    closeSidebar();
+                } else {
+                    openSidebar();
+                }
+
+            });
+
+
+            // ---------------------------------
+            // CLICK OUTSIDE SIDEBAR
+            // ---------------------------------
+
+            overlay.addEventListener(
+                "click",
+                closeSidebar
+            );
+
+
+            // ---------------------------------
+            // ESCAPE KEY
+            // ---------------------------------
+
+            document.addEventListener("keydown", event => {
+
+                if (event.key === "Escape") {
+                    closeSidebar();
+                }
+
+            });
+
+
+            // ---------------------------------
+            // CLOSE ON NAVIGATION
+            // ---------------------------------
+
+            sidebar
+                .querySelectorAll(".sidebar-link")
+                .forEach(link => {
+
+                    link.addEventListener("click", closeSidebar);
+
+                });
+
+
+            // ---------------------------------
+            // RESPONSIVE RESIZE
+            // ---------------------------------
+
+            window.addEventListener("resize", () => {
+
+                if (window.innerWidth > 991) {
+                    closeSidebar();
+                }
+
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>
