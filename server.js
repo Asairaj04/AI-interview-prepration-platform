@@ -8,6 +8,7 @@ const healthRoutes = require("./routes/healthRoutes");
 const authRoutes = require("./routes/authRoutes");
 const interviewRoutes = require("./routes/interviewRoutes");
 const resumeRoutes = require("./routes/resumeRoutes");
+const analyticsRoutes = require("./routes/analyticsRoutes");
 
 const app = express();
 
@@ -27,6 +28,7 @@ app.use("/api/auth", authRoutes);
 
 app.use("/api/interviews", interviewRoutes);
 app.use("/api/resume", resumeRoutes);
+app.use("/api/analytics", analyticsRoutes);
 
 // API not found
 app.use("/api", (req, res) => {

@@ -5,20 +5,27 @@ const {
     generateInterviewQuestions
 } = require("../services/interviewGenerationService");
 
-// Prevent duplicate generation requests inside this Node.js process.
+// Prevent duplicate generation requests inside this process.
 const activeGenerationSessions = new Set();
 
 
 // =====================================================
-// GENERATE QUESTIONS FOR AN EXISTING INTERVIEW SESSION
+// GENERATE QUESTIONS FOR AN EXISTING SESSION
 // =====================================================
 
 async function generateQuestionsForSession(sessionId, userId) {
 
     sessionId = Number(sessionId);
+    userId = Number(userId);
 
     if (!Number.isInteger(sessionId) || sessionId <= 0) {
         const error = new Error("Invalid interview session ID.");
+        error.statusCode = 400;
+        throw error;
+    }
+
+    if (!Number.isInteger(userId) || userId <= 0) {
+        const error = new Error("Invalid user ID.");
         error.statusCode = 400;
         throw error;
     }
@@ -34,11 +41,15 @@ async function generateQuestionsForSession(sessionId, userId) {
     activeGenerationSessions.add(sessionId);
 
     let connection;
+    let transactionStarted = false;
     let generationStarted = false;
 
     try {
 
-        // 1. Fetch session and verify ownership.
+        // -------------------------------------------------
+        // 1. FETCH SESSION AND VERIFY OWNERSHIP
+        // -------------------------------------------------
+
         const [sessions] = await db.execute(
             `SELECT
                 s.session_id,
@@ -67,7 +78,10 @@ async function generateQuestionsForSession(sessionId, userId) {
 
         const session = sessions[0];
 
-        // 2. If already ready, do not generate duplicate questions.
+        // -------------------------------------------------
+        // 2. CHECK EXISTING QUESTIONS
+        // -------------------------------------------------
+
         const [existingRows] = await db.execute(
             `SELECT COUNT(*) AS total
              FROM generated_interview_questions
@@ -90,7 +104,10 @@ async function generateQuestionsForSession(sessionId, userId) {
             };
         }
 
-        // A session cannot be regenerated after answers have been submitted.
+        // -------------------------------------------------
+        // 3. PREVENT REGENERATION AFTER ANSWERS
+        // -------------------------------------------------
+
         if (
             session.status === "in_progress" ||
             session.status === "completed"
@@ -112,7 +129,6 @@ async function generateQuestionsForSession(sessionId, userId) {
             throw error;
         }
 
-        // 3. Verify that no answers already exist.
         const [responseRows] = await db.execute(
             `SELECT COUNT(*) AS total
              FROM interview_responses
@@ -128,7 +144,10 @@ async function generateQuestionsForSession(sessionId, userId) {
             throw error;
         }
 
-        // 4. Mark session as generating.
+        // -------------------------------------------------
+        // 4. MARK SESSION AS GENERATING
+        // -------------------------------------------------
+
         await db.execute(
             `UPDATE interview_sessions
              SET status = 'generating'
@@ -139,7 +158,10 @@ async function generateQuestionsForSession(sessionId, userId) {
 
         generationStarted = true;
 
-        // 5. Get selected technologies.
+        // -------------------------------------------------
+        // 5. GET SELECTED TECHNOLOGIES
+        // -------------------------------------------------
+
         const [technologyRows] = await db.execute(
             `SELECT technology_name
              FROM interview_session_technologies
@@ -158,7 +180,10 @@ async function generateQuestionsForSession(sessionId, userId) {
             );
         }
 
-        // 6. Get student's custom questions.
+        // -------------------------------------------------
+        // 6. GET CUSTOM QUESTIONS
+        // -------------------------------------------------
+
         const [customQuestionRows] = await db.execute(
             `SELECT question_text
              FROM interview_custom_questions
@@ -180,15 +205,26 @@ async function generateQuestionsForSession(sessionId, userId) {
             );
         }
 
-        // 7. Generate questions using Gemini.
+        // -------------------------------------------------
+        // 7. GENERATE QUESTIONS USING GEMINI
+        // -------------------------------------------------
+
         const questions = await generateInterviewQuestions({
+
             jobRole: session.role_name || session.custom_role,
+
             jobDomain: session.job_domain,
+
             technologies,
+
             interviewRound: session.interview_round,
+
             difficulty: session.difficulty,
+
             totalQuestions: requestedQuestionCount,
+
             customQuestions
+
         });
 
         if (!Array.isArray(questions) || questions.length === 0) {
@@ -203,43 +239,49 @@ async function generateQuestionsForSession(sessionId, userId) {
             );
         }
 
-        // 8. Validate generated questions before saving.
-        for (const question of questions) {
+        // -------------------------------------------------
+        // 8. VALIDATE QUESTIONS INCLUDING TOPIC
+        // -------------------------------------------------
+
+        for (const [index, question] of questions.entries()) {
 
             if (
                 !question ||
                 !["mcq", "text", "code"].includes(question.question_type) ||
                 typeof question.question_text !== "string" ||
-                !question.question_text.trim()
+                !question.question_text.trim() ||
+                typeof question.topic !== "string" ||
+                !question.topic.trim() ||
+                question.topic.length > 100
             ) {
                 throw new Error(
-                    "Gemini returned an invalid interview question."
-                );
-            }
-
-            if (
-                question.question_type === "mcq" &&
-                (
-                    !Array.isArray(question.options) ||
-                    question.options.length === 0
-                )
-            ) {
-                throw new Error(
-                    "Gemini returned an MCQ without options."
+                    `Gemini returned an invalid question or topic at question ${index + 1}.`
                 );
             }
         }
 
-        // 9. Save all questions in one transaction.
+        // -------------------------------------------------
+        // 9. OPEN DATABASE TRANSACTION
+        // -------------------------------------------------
+
         connection = await db.getConnection();
 
         await connection.beginTransaction();
+        transactionStarted = true;
+
+        // -------------------------------------------------
+        // 10. REMOVE OLD QUESTIONS IF REGENERATING
+        // -------------------------------------------------
 
         await connection.execute(
             `DELETE FROM generated_interview_questions
              WHERE session_id = ?`,
             [sessionId]
         );
+
+        // -------------------------------------------------
+        // 11. SAVE QUESTIONS INCLUDING TOPICS
+        // -------------------------------------------------
 
         for (const [index, question] of questions.entries()) {
 
@@ -249,6 +291,7 @@ async function generateQuestionsForSession(sessionId, userId) {
                     session_id,
                     question_order,
                     question_type,
+                    topic,
                     question_text,
                     options_json,
                     correct_answer,
@@ -258,11 +301,12 @@ async function generateQuestionsForSession(sessionId, userId) {
                     evaluation_criteria,
                     marks
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
                 [
                     sessionId,
                     index + 1,
                     question.question_type,
+                    question.topic.trim(),
                     question.question_text.trim(),
                     JSON.stringify(question.options || []),
                     question.correct_answer || null,
@@ -277,8 +321,10 @@ async function generateQuestionsForSession(sessionId, userId) {
             );
         }
 
-        // 10. Change status to ready only after every question
-        // has been saved successfully.
+        // -------------------------------------------------
+        // 12. MARK SESSION READY
+        // -------------------------------------------------
+
         await connection.execute(
             `UPDATE interview_sessions
              SET status = 'ready'
@@ -287,10 +333,15 @@ async function generateQuestionsForSession(sessionId, userId) {
             [sessionId, userId]
         );
 
+        // -------------------------------------------------
+        // 13. COMMIT
+        // -------------------------------------------------
+
         await connection.commit();
+        transactionStarted = false;
 
         console.log(
-            `Session ${sessionId}: ${questions.length} questions generated and saved.`
+            `Session ${sessionId}: ${questions.length} questions with topics saved successfully.`
         );
 
         return {
@@ -302,8 +353,16 @@ async function generateQuestionsForSession(sessionId, userId) {
 
     } catch (error) {
 
-        if (connection) {
-            await connection.rollback();
+        if (connection && transactionStarted) {
+
+            try {
+                await connection.rollback();
+            } catch (rollbackError) {
+                console.error(
+                    "Question generation rollback error:",
+                    rollbackError
+                );
+            }
         }
 
         if (generationStarted) {
@@ -344,7 +403,6 @@ async function generateQuestionsForSession(sessionId, userId) {
 // =====================================================
 // MANUAL GENERATION API
 // POST /api/interviews/:id/generate
-// Used by dashboard Retry Generation.
 // =====================================================
 
 async function generateAndSaveQuestions(req, res) {
@@ -357,23 +415,34 @@ async function generateAndSaveQuestions(req, res) {
         );
 
         return res.status(201).json({
+
             success: true,
+
             message: result.alreadyGenerated
                 ? "Interview questions are already ready."
                 : "AI interview questions generated and saved successfully.",
+
             ...result
+
         });
 
     } catch (error) {
 
         return res.status(error.statusCode || 500).json({
+
             success: false,
+
             message: error.message ||
                 "Unable to generate interview questions."
+
         });
     }
 }
 
+
+// =====================================================
+// EXPORT
+// =====================================================
 
 module.exports = {
     generateAndSaveQuestions,
