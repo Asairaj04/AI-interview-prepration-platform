@@ -25,49 +25,95 @@
     </header>
 
     <!-- Sidebar -->
-    <aside class="sidebar" id="sidebar">
+    <aside class="app-sidebar" id="appSidebar">
 
-        <div class="brand">
-            <div class="brand-icon">
-                <i class="bi bi-mortarboard-fill"></i>
+        <a href="/dashboard.html" class="sidebar-brand">
+            <span class="brand-icon">IP</span>
+            <span>Interview<span class="brand-highlight">Prep</span></span>
+        </a>
+
+        <div class="sidebar-profile">
+
+            <div class="profile-avatar">S</div>
+
+            <div>
+                <h6 id="navUserName">Student</h6>
+                <small>Student Account</small>
             </div>
-            <span>InterviewPrep</span>
+
         </div>
 
-        <div class="sidebar-section-label">MAIN MENU</div>
+        <div class="sidebar-heading">
+            MAIN MENU
+        </div>
 
-        <nav class="sidebar-nav">
-            <a href="dashboard.html" class="nav-link">
-                <i class="bi bi-grid"></i>
+        <nav class="sidebar-navigation">
+
+            <a href="/dashboard.html"
+               class="sidebar-link ">
+
+                <span class="sidebar-icon">▦</span>
                 <span>Dashboard</span>
+
             </a>
 
-            <a href="interview-setup.html" class="nav-link">
-                <i class="bi bi-plus-circle"></i>
+            <a href="/interview-setup.html"
+               class="sidebar-link">
+
+                <span class="sidebar-icon">＋</span>
                 <span>Create Interview</span>
+
             </a>
 
-            <a href="resume-interview.html" class="nav-link active">
-                <i class="bi bi-file-earmark-person"></i>
+            <a href="/resume-interview.html"
+            class="sidebar-link active">
+
+                <span class="sidebar-icon">▤</span>
                 <span>Resume Interview</span>
-                <span class="new-label">NEW</span>
+
             </a>
 
-            <a href="interview-history.html" class="nav-link">
-                <i class="bi bi-clock-history"></i>
+            <a href="/dashboard.html#interviewHistory"
+               class="sidebar-link">
+
+                <span class="sidebar-icon">◷</span>
                 <span>Interview History</span>
+
             </a>
+
+            <a href="/performance-analysis.html"
+            class="sidebar-link">
+
+                <span class="sidebar-icon">▥</span>
+                <span>Performance Analysis</span>
+
+            </a>
+            <a href="./settings.html"
+                class="sidebar-link">
+
+                    <span class="sidebar-icon">▥</span>
+                    <span>Setting</span>
+
+                </a>
+
         </nav>
 
         <div class="sidebar-bottom">
-            <div class="sidebar-help">
-                <i class="bi bi-lightbulb"></i>
-                <div>
-                    <strong>Interview Tip</strong>
-                    <p>Prepare to explain every project mentioned in your resume.</p>
-                </div>
-            </div>
+
+            
+
+            <button
+                type="button"
+                id="logoutButton"
+                class="sidebar-logout">
+
+                <span class="sidebar-icon">↪</span>
+                Logout
+
+            </button>
+
         </div>
+
     </aside>
 
     <!-- Main Content -->

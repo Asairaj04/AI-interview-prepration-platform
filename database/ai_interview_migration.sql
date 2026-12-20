@@ -173,3 +173,17 @@ CREATE TABLE IF NOT EXISTS interview_feedback (
 
     UNIQUE KEY unique_response_feedback (response_id)
 ) ENGINE=InnoDB;
+
+
+
+-- Review these columns against your existing users table before running.
+-- Expected existing columns: user_id, full_name, email, password, created_at.
+ALTER TABLE users
+  ADD COLUMN IF NOT EXISTS last_login DATETIME NULL,
+  ADD COLUMN IF NOT EXISTS status ENUM('active','inactive','suspended') NOT NULL DEFAULT 'active',
+  ADD COLUMN IF NOT EXISTS token_version INT NOT NULL DEFAULT 0;
+
+-- Ensure email addresses are unique. If an equivalent unique index already exists,
+-- do not create another one. Check with SHOW INDEX FROM users;
+-- ALTER TABLE users ADD UNIQUE KEY uq_users_email (email);
+

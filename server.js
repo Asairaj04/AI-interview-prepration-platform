@@ -9,6 +9,7 @@ const authRoutes = require("./routes/authRoutes");
 const interviewRoutes = require("./routes/interviewRoutes");
 const resumeRoutes = require("./routes/resumeRoutes");
 const analyticsRoutes = require("./routes/analyticsRoutes");
+const settingsRoutes = require("./routes/settingsRoutes");
 
 const app = express();
 
@@ -23,12 +24,11 @@ app.use(express.static(path.join(__dirname, "public")));
 
 // API routes
 app.use("/api", healthRoutes);
-
 app.use("/api/auth", authRoutes);
-
 app.use("/api/interviews", interviewRoutes);
 app.use("/api/resume", resumeRoutes);
 app.use("/api/analytics", analyticsRoutes);
+app.use("/api/settings", settingsRoutes);
 
 // API not found
 app.use("/api", (req, res) => {
@@ -37,8 +37,6 @@ app.use("/api", (req, res) => {
         message: "API endpoint not found"
     });
 });
-
-
 
 // Global error handler
 app.use((error, req, res, next) => {

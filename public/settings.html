@@ -1,0 +1,433 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Account Settings | InterviewPrep</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Main Project CSS -->
+    <link rel="stylesheet" href="./css/style.css">
+
+    <!-- Settings CSS -->
+    <link rel="stylesheet" href="./css/settings.css">
+</head>
+
+<body>
+
+<div class="app-wrapper">
+
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+        <button
+            id="menuToggle"
+            class="menu-toggle"
+            type="button"
+            aria-label="Toggle navigation"
+        >
+            <i class="bi bi-list"></i>
+        </button>
+
+        <span>InterviewPrep</span>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="appSidebar">
+
+        <!-- Brand -->
+        <a href="/dashboard.html" class="sidebar-brand">
+            <span class="brand-icon">IP</span>
+
+            <span>
+                Interview<span class="brand-highlight">Prep</span>
+            </span>
+        </a>
+
+        <!-- User Profile -->
+        <div class="sidebar-profile">
+
+            <div class="profile-avatar" id="sidebarInitials">
+                U
+            </div>
+
+            <div class="sidebar-user-info">
+                <h6 id="navUserName">Student</h6>
+                <small id="sidebarEmail">Student Account</small>
+            </div>
+
+        </div>
+
+        <!-- Navigation Heading -->
+        <div class="sidebar-heading">
+            MAIN MENU
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar-navigation">
+
+            <a href="/dashboard.html" class="sidebar-link">
+                <span class="sidebar-icon">
+                    <i class="bi bi-grid-1x2"></i>
+                </span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="/interview-setup.html" class="sidebar-link">
+                <span class="sidebar-icon">
+                    <i class="bi bi-plus-square"></i>
+                </span>
+                <span>Create Interview</span>
+            </a>
+
+            <a href="/resume-interview.html" class="sidebar-link">
+                <span class="sidebar-icon">
+                    <i class="bi bi-file-earmark-person"></i>
+                </span>
+                <span>Resume Interview</span>
+            </a>
+
+            <a href="/dashboard.html#interviewHistory" class="sidebar-link">
+                <span class="sidebar-icon">
+                    <i class="bi bi-clock-history"></i>
+                </span>
+                <span>Interview History</span>
+            </a>
+
+            <a href="/performance-analysis.html" class="sidebar-link">
+                <span class="sidebar-icon">
+                    <i class="bi bi-graph-up-arrow"></i>
+                </span>
+                <span>Performance Analysis</span>
+            </a>
+
+            <!-- Active Settings -->
+            <a
+                href="/settings.html"
+                class="sidebar-link active"
+                aria-current="page"
+            >
+                <span class="sidebar-icon">
+                    <i class="bi bi-gear"></i>
+                </span>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <!-- Sidebar Bottom -->
+        <div class="sidebar-bottom">
+
+            <button
+                type="button"
+                id="logoutButton"
+                class="sidebar-logout"
+            >
+                <span class="sidebar-icon">
+                    <i class="bi bi-box-arrow-right"></i>
+                </span>
+
+                Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div class="topbar-heading">
+                <div class="breadcrumb-text">
+                    Dashboard / Account Settings
+                </div>
+
+                <h4>Account Settings</h4>
+            </div>
+
+            <div class="development-status">
+                <span class="status-dot"></span>
+                Account
+            </div>
+
+        </header>
+
+        <!-- Page Content -->
+        <div class="page-container">
+
+            <!-- Welcome Section -->
+            <section class="settings-welcome">
+
+                <div class="settings-welcome-content">
+
+                    <span class="eyebrow">
+                        YOUR ACCOUNT
+                    </span>
+
+                    <h1>Manage your account.</h1>
+
+                    <p>
+                        Update your personal information and manage
+                        your InterviewPrep account password.
+                    </p>
+
+                </div>
+
+                <div class="settings-welcome-icon">
+                    <i class="bi bi-sliders2"></i>
+                </div>
+
+            </section>
+
+            <!-- Alert Message -->
+            <div
+                id="pageAlert"
+                class="alert d-none"
+                role="alert"
+            ></div>
+
+            <!-- Personal Information -->
+            <section class="settings-card" id="personal">
+
+                <div class="section-heading">
+
+                    <div class="section-icon blue">
+                        <i class="bi bi-person-vcard"></i>
+                    </div>
+
+                    <div>
+                        <h2>Personal Information</h2>
+
+                        <p>
+                            Manage your registered account details.
+                        </p>
+                    </div>
+
+                </div>
+
+                <form id="profileForm" class="settings-form">
+
+                    <div class="row g-3">
+
+                        <!-- Full Name -->
+                        <div class="col-md-6">
+
+                            <label for="fullName" class="form-label">
+                                Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="fullName"
+                                name="fullName"
+                                maxlength="100"
+                                autocomplete="name"
+                                placeholder="Enter your full name"
+                                required
+                            >
+
+                        </div>
+
+                        <!-- Email -->
+                        <div class="col-md-6">
+
+                            <label for="email" class="form-label">
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                class="form-control"
+                                id="email"
+                                name="email"
+                                maxlength="190"
+                                autocomplete="email"
+                                placeholder="Enter your email address"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <!-- Form Footer -->
+                    <div class="form-footer">
+
+                        <span class="helper-text">
+                            Your email is used for account identification.
+                        </span>
+
+                        <button
+                            class="btn btn-primary"
+                            type="submit"
+                            id="saveProfile"
+                        >
+                            <i class="bi bi-check2 me-1"></i>
+                            Save Changes
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- Change Password -->
+            <section class="settings-card" id="password">
+
+                <div class="section-heading">
+
+                    <div class="section-icon purple">
+                        <i class="bi bi-shield-lock"></i>
+                    </div>
+
+                    <div>
+                        <h2>Change Password</h2>
+
+                        <p>
+                            Update your account password to keep
+                            your account secure.
+                        </p>
+                    </div>
+
+                </div>
+
+                <form id="passwordForm" class="settings-form">
+
+                    <div class="row g-3">
+
+                        <!-- Current Password -->
+                        <div class="col-md-4">
+
+                            <label
+                                for="currentPassword"
+                                class="form-label"
+                            >
+                                Current Password
+                            </label>
+
+                            <input
+                                class="form-control"
+                                id="currentPassword"
+                                type="password"
+                                autocomplete="current-password"
+                                placeholder="Enter current password"
+                                required
+                            >
+
+                        </div>
+
+                        <!-- New Password -->
+                        <div class="col-md-4">
+
+                            <label
+                                for="newPassword"
+                                class="form-label"
+                            >
+                                New Password
+                            </label>
+
+                            <input
+                                class="form-control"
+                                id="newPassword"
+                                type="password"
+                                minlength="8"
+                                autocomplete="new-password"
+                                placeholder="Enter new password"
+                                required
+                            >
+
+                        </div>
+
+                        <!-- Confirm Password -->
+                        <div class="col-md-4">
+
+                            <label
+                                for="confirmPassword"
+                                class="form-label"
+                            >
+                                Confirm New Password
+                            </label>
+
+                            <input
+                                class="form-control"
+                                id="confirmPassword"
+                                type="password"
+                                minlength="8"
+                                autocomplete="new-password"
+                                placeholder="Confirm new password"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <!-- Form Footer -->
+                    <div class="form-footer">
+
+                        <span class="helper-text">
+                            Use a password containing at least 8 characters.
+                        </span>
+
+                        <button
+                            class="btn btn-primary"
+                            type="submit"
+                            id="updatePassword"
+                        >
+                            <i class="bi bi-key me-1"></i>
+                            Update Password
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- Footer -->
+            <footer class="page-footer">
+
+                <span>
+                    InterviewPrep &copy; 2026.
+                </span>
+
+                <span>
+                    AI-Powered Interview Preparation.
+                </span>
+
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Settings JavaScript -->
+<script src="./js/settings.js"></script>
+
+</body>
+</html>

@@ -1,34 +1,89 @@
+/* =====================================
+   INTERVIEW RESULT - FOCUSED SLATE & INDIGO
+===================================== */
+:root {
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --primary-light: #eef2ff;
+    --primary-soft: #f5f7ff;
 
-* {
+    --bg-main: #ffffff;
+    --bg-surface: #f8fafc;
+    --bg-hover: #f1f5f9;
+    --bg-card: #ffffff;
+
+    --text-dark: #0f172a;
+    --text-body: #475569;
+    --text-muted: #64748b;
+
+    --border-color: #e2e8f0;
+    --border-input: #cbd5e1;
+
+    --success: #10b981;
+    --success-bg: #ecfdf5;
+    --success-text: #047857;
+
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.05);
+    --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.08);
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+}
+
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
-body {
-    min-height: 100vh;
-    margin: 0;
-    background: #101114;
-    color: #f5f5f5;
-    font-family: Arial, Helvetica, sans-serif;
+html {
+    -webkit-text-size-adjust: 100%;
 }
 
+body {
+    min-height: 100dvh;
+    margin: 0;
+    background: var(--bg-surface);
+    color: var(--text-dark);
+    font-family: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.5;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* =====================================
+   RESULT NAVBAR
+===================================== */
 .result-navbar {
-    background: #17191e;
-    border-bottom: 1px solid #292c33;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg-main);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
 }
 
 .result-navbar .navbar-brand {
-    color: #ffffff;
-    letter-spacing: 0.3px;
+    color: var(--text-dark);
+    font-weight: 700;
+    letter-spacing: -0.02em;
 }
 
 .result-navbar .navbar-text {
-    color: #aeb4c0;
+    color: var(--text-muted);
+    font-size: 13px;
 }
 
+/* =====================================
+   RESULT HEADER & CONTAINER
+===================================== */
 .result-container {
     max-width: 1000px;
-    padding-top: 45px;
-    padding-bottom: 60px;
+    padding-top: clamp(28px, 5vw, 45px);
+    padding-bottom: clamp(40px, 6vw, 60px);
 }
 
 .result-header {
@@ -37,122 +92,167 @@ body {
 
 .result-icon {
     font-size: 48px;
+    color: var(--primary);
     margin-bottom: 12px;
 }
 
 .result-header h1 {
-    font-size: 32px;
+    font-size: clamp(26px, 3.6vw, 32px);
     font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-dark);
 }
 
 .result-header p {
-    color: #aeb4c0 !important;
+    color: var(--text-muted) !important;
+    font-size: 15px;
 }
 
+/* =====================================
+   PANELS & CARDS
+===================================== */
 .status-panel,
 .score-card,
 .stat-card,
 .marks-card {
-    background: #191c22;
-    border: 1px solid #2b3039;
-    border-radius: 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    min-width: 0;
 }
 
 .status-panel {
     padding: 35px 20px;
-    color: #c5cad3;
+    color: var(--text-muted);
 }
 
 .score-card {
-    padding: 35px 20px;
+    padding: clamp(26px, 4vw, 35px) 20px;
+    box-shadow: var(--shadow-md);
 }
 
 .score-label {
-    color: #aeb4c0;
-    font-size: 13px;
+    color: var(--primary);
+    font-size: 12px;
     font-weight: 700;
-    letter-spacing: 2px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
 }
 
 .score-circle {
     width: 155px;
     height: 155px;
     margin: 22px auto;
-    border: 8px solid #36b37e;
+    border: 8px solid var(--primary);
     border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #202a29;
+    background: var(--primary-soft);
+    box-shadow: inset 0 0 0 6px var(--bg-main);
 }
 
 .score-circle span {
     font-size: 38px;
     font-weight: 800;
-    color: #ffffff;
+    color: var(--text-dark);
+    font-variant-numeric: tabular-nums;
 }
 
 .score-card h2 {
-    font-size: 25px;
+    font-size: clamp(21px, 2.8vw, 25px);
     font-weight: 700;
+    color: var(--text-dark);
 }
 
 #performanceMessage {
-    color: #aeb4c0;
+    color: var(--text-muted);
+    font-size: 14px;
 }
 
+/* =====================================
+   STAT CARDS
+===================================== */
 .stat-card {
     height: 100%;
-    padding: 22px 12px;
+    padding: 22px 14px;
     text-align: center;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    border-color: #c7d2fe;
+    box-shadow: var(--shadow-md);
 }
 
 .stat-icon {
     font-size: 25px;
+    color: var(--primary);
 }
 
 .stat-card h3 {
     margin-top: 12px;
-    font-size: 27px;
+    font-size: clamp(23px, 3vw, 27px);
     font-weight: 700;
+    color: var(--text-dark);
+    font-variant-numeric: tabular-nums;
 }
 
 .stat-card p {
     margin-bottom: 0;
-    color: #aeb4c0;
+    color: var(--text-muted);
     font-size: 13px;
+    font-weight: 500;
 }
 
+/* =====================================
+   MARKS BREAKDOWN
+===================================== */
 .marks-card {
-    padding: 25px;
+    padding: clamp(18px, 3vw, 25px);
 }
 
 .marks-card h4 {
-    margin-bottom: 22px;
-    font-size: 20px;
+    margin-bottom: 20px;
+    font-size: 19px;
     font-weight: 700;
+    color: var(--text-dark);
 }
 
 .marks-row {
-    padding: 10px 0;
-    color: #c5cad3;
-    border-bottom: 1px solid #2b3039;
+    padding: 12px 0;
+    color: var(--text-body);
+    font-size: 14px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.marks-row:last-of-type {
+    border-bottom: none;
 }
 
 .marks-row strong {
-    color: #ffffff;
+    color: var(--text-dark);
+    font-weight: 700;
 }
 
 .progress {
     height: 12px;
-    background: #30343d;
+    background: var(--bg-hover);
+    border-radius: 999px;
+    overflow: hidden;
 }
 
 .progress-bar {
-    background: #36b37e;
+    background: var(--primary);
+    border-radius: 999px;
     transition: width 0.5s ease;
 }
 
+/* =====================================
+   ACTIONS
+===================================== */
 .result-actions {
     display: flex;
     justify-content: center;
@@ -163,19 +263,37 @@ body {
 .result-actions .btn {
     min-width: 145px;
     padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
 }
 
+.result-actions .btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--bg-main);
+}
+
+.result-actions .btn-primary:hover,
+.result-actions .btn-primary:focus {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+    color: var(--bg-main);
+}
+
+/* =====================================
+   RESPONSIVE & PRINT
+===================================== */
 @media (max-width: 576px) {
     .result-container {
-        padding-top: 28px;
+        padding-top: 26px;
     }
 
     .result-header h1 {
-        font-size: 26px;
+        font-size: 25px;
     }
 
     .score-card {
-        padding: 28px 15px;
+        padding: 26px 15px;
     }
 
     .score-circle {
@@ -186,12 +304,25 @@ body {
     .score-circle span {
         font-size: 32px;
     }
+
+    .result-actions .btn {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
 }
 
 @media print {
     body {
-        background: #ffffff;
-        color: #111111;
+        background: var(--bg-main);
+        color: var(--text-dark);
     }
 
     .result-navbar,
@@ -202,15 +333,19 @@ body {
     .score-card,
     .stat-card,
     .marks-card {
-        background: #ffffff;
-        color: #111111;
-        border: 1px solid #cccccc;
+        background: var(--bg-main);
+        color: var(--text-dark);
+        border: 1px solid var(--border-color);
+        box-shadow: none;
+    }
+
+    .score-circle {
+        box-shadow: none;
     }
 
     .score-card h2,
     .stat-card h3,
     .marks-row strong {
-        color: #111111;
+        color: var(--text-dark);
     }
 }
-
